@@ -28,6 +28,7 @@ export interface Video {
   width?: number;
   height?: number;
   fps?: number;
+  blobUrl?: string;
 }
 
 export interface Transcript {

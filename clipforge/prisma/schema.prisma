@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Video {
+  id         String   @id @default(cuid())
+  title      String
+  sourceId   String?
+  sourceName String   @default("Direct Upload")
+  duration   Int      @default(0)
+  thumbnail  String?
+  status     String   @default("uploaded") // uploaded | processing | transcribed | analyzed | error
+  blobUrl    String
+  fileSize   String   @default("")
+  format     String   @default("")
+  width      Int?
+  height     Int?
+  fps        Int?
+  transcript Json?
+  error      String?
+  createdAt  DateTime @default(now())
+
+  clipCandidates ClipCandidate[]
+
+  @@map("videos")
+}
+
+model ClipCandidate {
+  id          String   @id @default(cuid())
+  videoId     String
+  video       Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  title       String
+  startTime   Int
+  endTime     Int
+  score       Int      @default(0)
+  reason      String?
+  status      String   @default("candidate") // candidate | approved | rejected | draft
+  createdAt   DateTime @default(now())
+
+  @@map("clip_candidates")
+}
+
+model Source {
+  id             String   @id @default(cuid())
+  name           String
+  url            String
+  creator        String   @default("")
+  status         String   @default("pending") // approved | pending | rejected | archived
+  category       String   @default("")
+  tags           String[] @default([])
+  autoClip       Boolean  @default(false)
+  active         Boolean  @default(true)
+  lastChecked    DateTime?
+  newContentFound Int     @default(0)
+  createdAt      DateTime @default(now())
+
+  @@map("sources")
+}
