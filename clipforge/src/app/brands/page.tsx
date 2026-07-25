@@ -14,6 +14,7 @@ import {
 import { mockBrandPresets } from "@/lib/mockData"
 import { cn } from "@/lib/utils"
 import type { BrandPreset } from "@/lib/types"
+import { defaultLayout, defaultCaptions } from "@/lib/videoProcessor"
 
 const fonts = ['Inter', 'Roboto', 'Poppins', 'Oswald', 'Bebas Neue', 'Montserrat']
 const captionStyles = [
@@ -167,6 +168,8 @@ function PresetModal({ preset, onSave, onClose }: {
     captionStyle: 'word-highlight',
     primaryColor: '#6366f1',
     secondaryColor: '#22d3ee',
+    defaultLayout,
+    defaultCaptions,
   })
 
   const update = (field: keyof BrandPreset, value: string) => {

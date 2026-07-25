@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect, useCallback } from "react"
+import { useState, useRef, useEffect, useCallback, Suspense } from "react"
 import { useSearchParams } from "next/navigation"
 import {
   Play, Pause, SkipBack, SkipForward, Scissors, Save, RotateCcw,
@@ -13,10 +13,18 @@ import { mockVideos, mockClipCandidates, mockBrandPresets } from "@/lib/mockData
 import { formatDuration } from "@/lib/utils"
 import { cn } from "@/lib/utils"
 import { defaultLayout, defaultCaptions, simulateRenderProgress, getLayoutLabel, getLayoutDescription } from "@/lib/videoProcessor"
-import { generateCaptionsFromSegments, getCaptionStyleCSS, getCaptionStyleLabel } from "@/lib/captionEngine"
+import { generateCaptionsFromSegments, getCaptionStyleCSS, getCaptionStyleLabel, getAnimationCSS } from "@/lib/captionEngine"
 import type { VideoLayout, CaptionSettings, BrandPreset, ClipEdit } from "@/lib/types"
 
 export default function EditorPage() {
+  return (
+    <Suspense fallback={null}>
+      <EditorPageInner />
+    </Suspense>
+  )
+}
+
+function EditorPageInner() {
   const searchParams = useSearchParams()
   const clipId = searchParams.get('clip')
 
@@ -548,7 +556,7 @@ export default function EditorPage() {
                       min="-100" 
                       max="100" 
                       value={layout.position.x} 
-                      onChange={e => setLayout({ ...layout, position: { ...layout.position, x: Number(e.target.value) })}
+                      onChange={e => setLayout({ ...layout, position: { ...layout.position, x: Number(e.target.value) } })}
                       className="w-full accent-primary"
                     />
                   </div>
@@ -562,7 +570,7 @@ export default function EditorPage() {
                       min="-100" 
                       max="100" 
                       value={layout.position.y} 
-                      onChange={e => setLayout({ ...layout, position: { ...layout.position, y: Number(e.target.value) })}
+                      onChange={e => setLayout({ ...layout, position: { ...layout.position, y: Number(e.target.value) } })}
                       className="w-full accent-primary"
                     />
                   </div>
@@ -613,7 +621,7 @@ export default function EditorPage() {
                           onClick={() => setLayout({ ...layout, facecam: { ...layout.facecam!, position: pos } })}
                           className={cn(
                             "p-2 rounded-lg border text-xs capitalize transition-all",
-                            layout.facecam.position === pos ? "border-primary bg-primary/10 text-primary" : "border-border bg-surface-hover text-gray-300"
+                            layout.facecam?.position === pos ? "border-primary bg-primary/10 text-primary" : "border-border bg-surface-hover text-gray-300"
                           )}
                         >
                           {pos.replace('-', ' ')}

@@ -1,4 +1,5 @@
-import { Source, Video, ClipCandidate, ProcessingJob, DashboardStats, BrandPreset } from './types'
+import { Source, Video, ClipCandidate, ProcessingJob, DashboardStats, BrandPreset, SocialAccount, ScheduledPost, PublishedPost } from './types'
+import { defaultLayout, defaultCaptions } from './videoProcessor'
 
 export const mockSources: Source[] = [
   {
@@ -374,6 +375,8 @@ export const mockBrandPresets: BrandPreset[] = [
     captionStyle: 'word-highlight',
     primaryColor: '#6366f1',
     secondaryColor: '#22d3ee',
+    defaultLayout,
+    defaultCaptions,
   },
   {
     id: 'brand_2',
@@ -383,6 +386,8 @@ export const mockBrandPresets: BrandPreset[] = [
     captionStyle: 'viral-large',
     primaryColor: '#ef4444',
     secondaryColor: '#f59e0b',
+    defaultLayout,
+    defaultCaptions,
   },
   {
     id: 'brand_3',
@@ -392,6 +397,8 @@ export const mockBrandPresets: BrandPreset[] = [
     captionStyle: 'clean',
     primaryColor: '#f59e0b',
     secondaryColor: '#ffffff',
+    defaultLayout,
+    defaultCaptions,
   },
 ]
 

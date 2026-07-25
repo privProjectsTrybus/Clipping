@@ -54,7 +54,7 @@ export const defaultAutomationRules: AutomationRule[] = [
     name: 'Auto-Clip New Videos',
     enabled: true,
     trigger: 'new_video',
-    conditions: [{ field: 'source.autoClip', operator: 'eq', value: true }],
+    conditions: [{ field: 'source.autoClip', operator: 'eq', value: 'true' }],
     actions: [{ type: 'auto_clip' }],
     createdAt: '2024-01-01T00:00:00Z',
   },
